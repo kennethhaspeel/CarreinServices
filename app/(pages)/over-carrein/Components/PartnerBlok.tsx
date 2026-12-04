@@ -1,7 +1,16 @@
 "use client";
-
+import Image from "next/image";
+import DefossezLogo from "./PartnerImages/defossez-transparant.png";
+import Delmi from "./PartnerImages/delmi-decor-transparant.png";
+import Extremis from "./PartnerImages/extremis-transparant.png";
+import Jori from "./PartnerImages/jori-transparant.png";
 const eyebrow = "text-xs font-bold uppercase tracking-[0.25em] text-[#087cff]";
-const partners = ["Delmi Decor", "Meubelen Defossez", "Extremis", "Jori"];
+const partners = [
+  { name: "Delmi Decor", logo: Delmi },
+  { name: "Meubelen Defossez", logo: DefossezLogo },
+  { name: "Extremis", logo: Extremis },
+  { name: "Jori", logo: Jori },
+];
 
 const PartnerBlok = () => {
   return (
@@ -17,9 +26,9 @@ const PartnerBlok = () => {
           </div>
           <ul className="grid grid-cols-2 gap-6 text-center sm:grid-cols-3">
             {/* Vervang de tekst door <Image> met het logo van de partner */}
-            {partners.map((name) => (
+            {partners.map(({ name, logo }) => (
               <li key={name} className="flex h-16 items-center justify-center rounded-md border border-white/10 px-3 font-semibold text-white/90">
-                {name}
+                <Image src={logo} alt={name} className="h-12 object-contain" />
               </li>
             ))}
             <li className="flex h-16 items-center justify-center text-sm text-white/70">En nog vele andere particulieren en bedrijven…</li>

@@ -1,11 +1,14 @@
 "use client";
 import Image from "next/image";
 import TerrasVoor from "../Afbeeldingen/terras_voor.png"
+import werkwijze_1 from "../Afbeeldingen/werkwijze_1.jpg"
+import werkwijze_2 from "../Afbeeldingen/werkwijze_2.jpg"
+import werkwijze_3 from "../Afbeeldingen/werkwijze_3.jpg"
 const stappen = [
   {
     nummer: "1",
     titel: "Inspectie & analyse",
-    afbeelding: TerrasVoor,
+    afbeelding: werkwijze_1,
     alt: "Inspectie van de bestrating",
     tekst:
       "We bekijken het type oppervlak en de mate van vervuiling om de meest geschikte methode te bepalen.",
@@ -13,7 +16,7 @@ const stappen = [
   {
     nummer: "2",
     titel: "Professionele reiniging",
-    afbeelding: TerrasVoor,
+    afbeelding: werkwijze_2,
     alt: "Bestrating wordt professioneel gereinigd",
     methodes: [
       {
@@ -33,7 +36,7 @@ const stappen = [
   {
     nummer: "3",
     titel: "Voegen en nabehandeling",
-    afbeelding: TerrasVoor,
+    afbeelding: werkwijze_3,
     alt: "Voegen van de bestrating worden nagewerkt",
     tekst:
       "Na de reiniging verwijderen we het losse zand uit de voegen en vullen we ze opnieuw, zodat ze optimaal beschermd zijn tegen toekomstige vervuiling.",

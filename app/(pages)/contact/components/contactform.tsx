@@ -102,6 +102,27 @@ const ContactForm = () => {
             </p>
           )}
         </div>
+                <div className="mb-5">
+          <label
+            htmlFor="locatie"
+            className="mb-3 block text-base font-medium text-white"
+          >
+            Uw woonplaats
+          </label>
+          <input
+            id="locatie"
+            type="text"
+            aria-invalid={!!errors.locatie}
+            className={`w-full rounded-md border text-gray-700 bg-white py-3 px-6 ... ${errors.locatie ? "border-red-500" : "border-gray-300"}`}
+            {...register("locatie")}
+        
+          />
+          {errors.locatie && (
+            <p role="alert" className="mt-2 text-sm text-red-400">
+              {errors.locatie.message}
+            </p>
+          )}
+        </div>
         <div className="mb-5">
           <label
             htmlFor="email"
@@ -155,7 +176,7 @@ const ContactForm = () => {
             rows={4}
             aria-invalid={!!errors.bericht}
             className={`w-full resize-none rounded-md border text-gray-700 bg-white py-3 px-6 ... ${errors.bericht ? "border-red-500" : "border-gray-300"}`}
-            {...register("bericht", { required: true })}
+            {...register("bericht")}
    
           ></textarea>
           {errors.bericht && (

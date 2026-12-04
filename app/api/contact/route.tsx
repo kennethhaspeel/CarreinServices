@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Ongeldige gegevens." }, { status: 400 });
   }
 
-  const { naam, email, telefoonnummer, bericht } = result.data;
+  const { naam, email, telefoonnummer, bericht, locatie } = result.data;
 
   try {
     const verification = await fetch(
@@ -84,6 +84,7 @@ export async function POST(request: Request) {
         email,
         telefoonnummer,
         bericht,
+        locatie,
       });
     } catch (error) {
       console.error("Opslaan in database mislukt:", error);
@@ -106,6 +107,7 @@ const { error } = await resend.emails.send({
       KLANT_EMAIL: escapeHtml(email),
       TELEFOON: escapeHtml(telefoonnummer),
       BERICHT: escapeHtml(bericht).replace(/\r?\n/g, "<br>"),
+      LOCATIE: escapeHtml(locatie),
     },
   },
 });

@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
-import interieur from "../afbeeldingen/interieurreiniging.png"
+import interieur from "../afbeeldingen/interieurreiniging.jpg"
 import stoel from "../afbeeldingen/lederenstoel.png"
-import stof from "../afbeeldingen/stoffenstoel.png"
+import stof from "../afbeeldingen/stoffenstoel.jpeg"
 import ramen from "../afbeeldingen/ramenreinigen.png"
 const diensten = [
   {

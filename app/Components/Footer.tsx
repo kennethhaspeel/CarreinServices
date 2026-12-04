@@ -22,11 +22,11 @@ const serviceLinks = [
   { label: "Tuinmeubilair", href: "/diensten/tuinmeubilair" },
 ];
 
-// const legalLinks = [
-//   { label: "Privacybeleid", href: "/privacy" },
-//   { label: "Algemene voorwaarden", href: "/voorwaarden" },
-//   { label: "Cookies", href: "/cookies" },
-// ];
+const legalLinks = [
+  { label: "Privacybeleid", href: "/privacy" },
+  { label: "Algemene voorwaarden", href: "/voorwaarden" },
+  { label: "Cookies", href: "/cookies" },
+];
 
 const headingClass =
   "text-xs font-bold uppercase tracking-[0.25em] text-[#087cff]";
@@ -151,7 +151,7 @@ export default async function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {Jaartal} Carrein Services. Alle rechten voorbehouden.</p>
-          {/* <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition hover:text-[#66adff]">
@@ -159,7 +159,7 @@ export default async function Footer() {
                 </Link>
               </li>
             ))}
-          </ul> */}
+          </ul>
         </div>
       </div>
     </footer>

@@ -32,14 +32,15 @@ export async function bewaarContact(contact: ContactSchemaType): Promise<string>
       },
       body: JSON.stringify({
         sql: `
-          INSERT INTO contacts (naam, email, telefoonnummer, bericht,bijlage_id)
-          VALUES (?, ?, ?, ?, ?)
+          INSERT INTO contacts (naam, email, telefoonnummer, bericht, locatie, bijlage_id)
+          VALUES (?, ?, ?, ?, ?, ?)
         `,
         params: [
           contact.naam,
           contact.email,
           contact.telefoonnummer,
           contact.bericht,
+          contact.locatie,
           tokenHash,
         ],
       }),

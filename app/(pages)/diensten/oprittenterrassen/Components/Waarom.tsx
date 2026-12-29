@@ -41,7 +41,7 @@ const Waarom = () => {
     <>
       <section className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
         <h2 className="inline-block border-b-4 border-[#0868ed] pb-2 text-xl font-bold">
-          Waarom kiezen voor onze interieurreiniging?
+          Waarom kiezen voor onze oplossingen?
         </h2>
 
         <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">

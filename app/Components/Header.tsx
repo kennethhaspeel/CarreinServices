@@ -87,30 +87,6 @@ export default function Header() {
           </Link>
         </nav>
 
-        {/* <div className="hidden items-center gap-3 lg:flex">
-          <Show when="signed-out">
-            <SignInButton mode="modal">
-              <button
-                type="button"
-                className="rounded-md px-3 py-2 text-sm font-semibold transition hover:text-[#66adff]"
-              >
-                Inloggen
-              </button>
-            </SignInButton>
-            <SignUpButton mode="modal">
-              <button
-                type="button"
-                className="rounded-md border border-white/20 px-3 py-2 text-sm font-semibold transition hover:border-[#66adff] hover:text-[#66adff]"
-              >
-                Registreren
-              </button>
-            </SignUpButton>
-          </Show>
-          <Show when="signed-in">
-            <UserButton />
-          </Show>
-        </div> */}
-
         <Link
           href="/contact"
           className="hidden shrink-0 items-center gap-3 rounded-md AchtergrondBlauw px-5 py-3 text-sm font-bold shadow-[0_0_0_1px_#1684ff] transition hover:bg-[#087cff] sm:inline-flex"
@@ -204,29 +180,6 @@ export default function Header() {
             >
               CONTACT
             </Link>
-            <div className="mt-2 flex items-center gap-3">
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <button
-                    type="button"
-                    className="rounded-md border border-white/20 px-4 py-2"
-                  >
-                    Inloggen
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button
-                    type="button"
-                    className="rounded-md border border-[#087cff] px-4 py-2"
-                  >
-                    Registreren
-                  </button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
-            </div>
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}

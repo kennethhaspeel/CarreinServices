@@ -3,7 +3,8 @@ import voor_01 from "../Afbeeldingen/01_voor.jpg";
 import na_01 from "../Afbeeldingen/01_na.jpg";
 import voor_02 from "../Afbeeldingen/02_voor.jpg";
 import na_02 from "../Afbeeldingen/02_na.jpg";
-
+import voor_03 from "../Afbeeldingen/poortje_voor.jpg";
+import na_03 from "../Afbeeldingen/poortje_na.jpg";
 import Image from "next/image";
 
 const resultaten = [
@@ -19,8 +20,8 @@ const resultaten = [
   },
   {
     title: "Lederen stoel",
-    before: voor_01,
-    after: na_01,
+    before: voor_03,
+    after: na_03,
   },
 ];
 const VoorNa = () => {

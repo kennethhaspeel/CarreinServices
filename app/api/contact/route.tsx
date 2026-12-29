@@ -61,9 +61,9 @@ export async function POST(request: Request) {
       },
     );
 
-    if (!verification.ok) {
-      throw new Error("Cloudflare-verificatie mislukt");
-    }
+if (!verification.ok) {
+  throw new Error(`Cloudflare-verificatie mislukt: HTTP ${verification.status}`);
+}
 
     const verificationData: unknown = await verification.json();
     const verificationResult = z

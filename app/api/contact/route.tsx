@@ -62,6 +62,8 @@ export async function POST(request: Request) {
     );
 
 if (!verification.ok) {
+  const data = await verification.json();
+  console.error("Turnstile-foutcodes:", data["error-codes"]);
   throw new Error(`Cloudflare-verificatie mislukt: HTTP ${verification.status}`);
 }
 

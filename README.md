@@ -154,6 +154,12 @@ Na een contactaanvraag wordt een unieke contactrecord aangemaakt in Cloudflare D
 
 De pagina controleert het type en de maximale grootte van de geselecteerde foto's en maakt via een server-side ImageKit-token een veilige upload mogelijk. Na registratie wordt een melding naar het bedrijf verstuurd.
 
+## Inzendingen beheren
+
+De pagina `/admin/inzendingen` toont contactaanvragen en hun foto's, van nieuw naar oud. Alleen ingelogde Clerk-gebruikers met `{"role": "admin"}` in hun **public metadata** hebben toegang. Stel deze metadata in via het Clerk-dashboard; gewone gebruikers kunnen dit niet zelf aanpassen.
+
+Elke inzending kan na bevestiging worden verwijderd. Inzendingen ouder dan 30 dagen worden rood gemarkeerd. De uploadlink wordt meteen ongeldig; daarna worden de contactgegevens en de geregistreerde foto's uit D1 en ImageKit verwijderd. Als het verwijderen wordt onderbroken, kan een beheerder dit opnieuw proberen; de uploadlink blijft dan ongeldig. ImageKit geeft aan dat verwijderde bestanden tijdelijk in de CDN-cache kunnen blijven staan; het verwijderen van een bestand wist die cache niet.
+
 ## Deployen
 
 De applicatie is geschikt voor deployment op Vercel of een andere Next.js-host met ondersteuning voor server routes.

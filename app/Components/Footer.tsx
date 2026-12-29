@@ -179,7 +179,7 @@ export default async function Footer() {
             <Show when="signed-in">
                             <li>
                 <Link
-                  href="/inzendingen"
+                  href="/admin/inzendingen"
                   className="transition hover:text-[#66adff]"
                 >
                   Inzendingen

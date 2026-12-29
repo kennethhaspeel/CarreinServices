@@ -4,7 +4,7 @@ import { Montserrat } from "next/font/google";
 import Footer from "./Components/Footer";
 import Header from "./Components/Header";
 import "./globals.css";
-
+import { nlBE } from '@clerk/localizations'
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl-BE" className={`${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <ClerkProvider>
+        <ClerkProvider localization={nlBE}>
           <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col">
 
           <Header />

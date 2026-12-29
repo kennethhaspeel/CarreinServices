@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { zoekContactMetUploadToken } from "@/app/api/upload/functions";
 
@@ -14,7 +15,10 @@ const imageKitSchema = z.object({
 
 const d1Schema = z.object({
   success: z.boolean(),
-  result: z.array(z.object({ success: z.boolean().optional() })),
+  result: z.array(z.object({
+    success: z.boolean().optional(),
+    results: z.array(z.object({ id: z.number() })),
+  })),
 });
 
 export async function POST(request: Request) {
@@ -81,9 +85,15 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           sql: `
             INSERT INTO fotos (contact_id, imagekit_file_id, imagekit_url)
-            VALUES (?, ?, ?)
+            SELECT id, ?, ? FROM contacts WHERE id = ? AND bijlage_id = ?
+            RETURNING id
           `,
-          params: [contactId, foto.fileId, foto.url],
+          params: [
+            foto.fileId,
+            foto.url,
+            contactId,
+            createHash("sha256").update(token).digest("hex"),
+          ],
         }),
         cache: "no-store",
       },
@@ -101,6 +111,10 @@ export async function POST(request: Request) {
       resultaat.result.some((query) => query.success === false)
     ) {
       throw new Error("D1-query mislukt");
+    }
+
+    if (resultaat.result[0].results.length !== 1) {
+      return NextResponse.json({ error: "De uploadlink is niet meer geldig." }, { status: 409 });
     }
 
     return NextResponse.json({ success: true });

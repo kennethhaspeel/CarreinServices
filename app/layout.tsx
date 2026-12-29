@@ -1,3 +1,4 @@
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import Footer from "./Components/Footer";
@@ -23,13 +24,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="nl-BE" className={`${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col">
+        <ClerkProvider>
+          <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col">
 
           <Header />
           <div className="AchtergrondDonker flex-1">{children}</div>
 
           <Footer />
-        </div>
+          </div>
+        </ClerkProvider>
       </body>
     </html>
   );

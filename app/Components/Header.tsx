@@ -3,6 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from "@clerk/nextjs";
 import Logo from "./Afbeeldingen/logo.png";
 const services = [
   { label: "Auto Interieur", href: "/diensten/autointerieur" },
@@ -80,6 +86,30 @@ export default function Header() {
             CONTACT
           </Link>
         </nav>
+
+        {/* <div className="hidden items-center gap-3 lg:flex">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button
+                type="button"
+                className="rounded-md px-3 py-2 text-sm font-semibold transition hover:text-[#66adff]"
+              >
+                Inloggen
+              </button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <button
+                type="button"
+                className="rounded-md border border-white/20 px-3 py-2 text-sm font-semibold transition hover:border-[#66adff] hover:text-[#66adff]"
+              >
+                Registreren
+              </button>
+            </SignUpButton>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
+        </div> */}
 
         <Link
           href="/contact"
@@ -174,6 +204,29 @@ export default function Header() {
             >
               CONTACT
             </Link>
+            <div className="mt-2 flex items-center gap-3">
+              <Show when="signed-out">
+                <SignInButton mode="modal">
+                  <button
+                    type="button"
+                    className="rounded-md border border-white/20 px-4 py-2"
+                  >
+                    Inloggen
+                  </button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <button
+                    type="button"
+                    className="rounded-md border border-[#087cff] px-4 py-2"
+                  >
+                    Registreren
+                  </button>
+                </SignUpButton>
+              </Show>
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+            </div>
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}

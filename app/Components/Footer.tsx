@@ -1,7 +1,10 @@
-// Footer.tsx
+
+
 import Link from "next/link";
 import Image from "next/image";
 import Logo from "./Afbeeldingen/logo.png";
+import { Show, SignInButton, SignOutButton, useAuth } from "@clerk/nextjs";
+import { Suspense } from "react";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -33,6 +36,7 @@ const headingClass =
 const linkClass = "text-white/80 transition hover:text-[#66adff]";
 
 export default async function Footer() {
+
   async function getJaartal() {
     "use cache";
     return new Date().getFullYear();
@@ -152,13 +156,44 @@ export default async function Footer() {
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {Jaartal} Carrein Services. Alle rechten voorbehouden.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="transition hover:text-[#66adff]">
-                  {link.label}
+            <Suspense fallback={<li>Loading...</li>}>
+            <Show when="signed-out">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="transition hover:text-[#66adff]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <SignInButton mode="modal">
+                  <button className="transition hover:text-[#66adff]">
+                    Inloggen
+                  </button>
+                </SignInButton>
+              </li>
+            </Show>
+            <Show when="signed-in">
+                            <li>
+                <Link
+                  href="/inzendingen"
+                  className="transition hover:text-[#66adff]"
+                >
+                  Inzendingen
                 </Link>
               </li>
-            ))}
+              <li>
+                <SignOutButton>
+                  <button className="transition hover:text-[#66adff]">
+                    Uitloggen
+                  </button>
+                </SignOutButton>
+              </li>
+            </Show>
+            </Suspense>
           </ul>
         </div>
       </div>

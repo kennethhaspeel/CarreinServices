@@ -1,36 +1,183 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Carrein Services
 
-## Getting Started
+<div align="center">
+  <img src="./app/Components/Afbeeldingen/logo.png" alt="Carrein Services" width="320">
+  <p><strong>Professionele reiniging van meubels, interieurs en buitenruimtes</strong></p>
+  <p>
+    <a href="https://carreinservices.be">Website</a>
+    ·
+    <a href="https://github.com/kennethhaspeel/CarreinServices/issues">Issues</a>
+  </p>
+</div>
 
-First, run the development server:
+## Over dit project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+De officiële website van **Carrein Services** in België. De applicatie presenteert de verschillende reinigingsdiensten, bedrijfsinformatie, klantcontact en een beveiligde workflow voor het opladen van foto's na een contactaanvraag.
+
+## Diensten
+
+- Stoffen en lederen zetels
+- Stoelen
+- Tapijten
+- Matrassen
+- Auto-interieurs
+- Opritten en terrassen
+- Tuinmeubilair
+- Impregneren en bescherming
+
+De website bevat daarnaast voor-en-na-resultaten, FAQ, algemene voorwaarden, privacy- en cookiebeleid en een overzicht van het bedrijf.
+
+## Belangrijkste functies
+
+- Responsive Next.js-interface voor desktop en mobiel
+- Uitgebreide dienstenpagina's met specifieke informatie per reiniging
+- Contactformulier met validatie en Cloudflare Turnstile
+- E-mailbevestigingen via Resend
+- Opslag van contactaanvragen in Cloudflare D1
+- Persoonlijke, tokengebonden link om foto's op te laden
+- Veilige afbeeldinguploads via ImageKit
+- SEO-metadata en canonieke URL's per pagina
+- WhatsApp- en directe contactmogelijkheden
+
+## Tech stack
+
+| Onderdeel | Technologie |
+| --- | --- |
+| Framework | Next.js 16 / App Router |
+| UI | React 19, TypeScript |
+| Authenticatie | Clerk |
+| Styling | Tailwind CSS 4 |
+| Formulieren | React Hook Form + Zod |
+| Database | Cloudflare D1 |
+| Afbeeldingen | ImageKit |
+| E-mail | Resend |
+| Beveiliging | Cloudflare Turnstile |
+| Package manager | npm |
+
+## Vereisten
+
+- Node.js 20 of hoger
+- npm
+- Een Cloudflare-account met D1-database
+- Een ImageKit-account
+- Een Resend-account
+- Een Cloudflare Turnstile-site en secret key
+- Een Clerk-account voor productiegebruik
+
+## Lokale installatie
+
+1. Installeer de dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Maak een lokaal `.env.local` bestand aan in de root van het project:
+
+   ```dotenv
+   APP_URL=http://localhost:3000
+
+   NEXT_PUBLIC_TURNSTILE_SITEKEY=turnstile_site_key
+   TURNSTILE_SECRET=turnstile_secret_key
+
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=clerk_publishable_key
+   CLERK_SECRET_KEY=clerk_secret_key
+
+   RESEND_API_KEY=resend_api_key
+   RESEND_FROM=Afzenderadres
+   RESEND_TO=Ontvangstadres
+
+   CLOUDFLARE_ACCOUNT_ID=cloudflare_account_id
+   CLOUDFLARE_D1_DATABASE_ID=cloudflare_d1_database_id
+   CLOUDFLARE_API_TOKEN=cloudflare_api_token
+
+   IMAGEKIT_PUBLIC_KEY=imagekit_public_key
+   IMAGEKIT_PRIVATE_KEY=imagekit_private_key
+   IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/jouw_imagekit_id
+   IMAGEKIT_ID=jouw_imagekit_id
+   ```
+
+3. Start de ontwikkelserver:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+
+> Gebruik nooit echte API-sleutels of wachtwoorden in commits, voorbeelden of screenshots. Een bestaand productie-secretsbestand moet als gevoelige gegevens worden behandeld en zo nodig onmiddellijk worden geroteerd.
+
+## Scripts
+
+| Commando | Beschrijving |
+| --- | --- |
+| `npm run dev` | Start de Next.js-ontwikkelserver |
+| `npm run build` | Bouwt een productie-versie |
+| `npm run start` | Start de productie-build |
+| `npm run lint` | Voert ESLint uit |
+
+## Belangrijkste routes
+
+| Route | Doel |
+| --- | --- |
+| `/` | Homepage |
+| `/diensten/stoffenzetel` | Stoffen zetels |
+| `/diensten/lederenzetel` | Lederen zetels |
+| `/diensten/stoelen` | Stoelen |
+| `/diensten/tapijten` | Tapijten |
+| `/diensten/matrassen` | Matrassen |
+| `/diensten/autointerieur` | Auto-interieurs |
+| `/diensten/oprittenterrassen` | Opritten en terrassen |
+| `/diensten/tuinmeubilair` | Tuinmeubilair |
+| `/voor-na` | Voor-en-na-resultaten |
+| `/over-carrein` | Over het bedrijf |
+| `/faq` | Veelgestelde vragen |
+| `/contact` | Contactformulier |
+| `/Upload/[token]` | Beveiligde uploadpagina |
+
+## Projectstructuur
+
+```text
+app/
+├── (pages)/          # Publieke en informatieve pagina's
+├── Components/       # Gedeelde header, footer en layoutcomponenten
+└── api/              # Contact-, database- en upload-API-routes
+functions/
+└── database.ts       # Cloudflare D1-functionaliteit
+public/
+└── images/           # Openbare afbeeldingen en iconen
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Workflow voor foto's
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Na een contactaanvraag wordt een unieke contactrecord aangemaakt in Cloudflare D1. Het record krijgt een veilig, eenmalig gegenereerd uploadtoken dat gehasht wordt opgeslagen. De klant ontvangt in de bevestigingsmail een persoonlijke uploadlink.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+De pagina controleert het type en de maximale grootte van de geselecteerde foto's en maakt via een server-side ImageKit-token een veilige upload mogelijk. Na registratie wordt een melding naar het bedrijf verstuurd.
 
-## Learn More
+## Deployen
 
-To learn more about Next.js, take a look at the following resources:
+De applicatie is geschikt voor deployment op Vercel of een andere Next.js-host met ondersteuning voor server routes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Configureer bij de deployment alle variabelen uit het voorbeeld en gebruik voor `APP_URL` het publieke domein, bijvoorbeeld:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```dotenv
+APP_URL=https://carreinservices.be
+```
 
-## Deploy on Vercel
+Voer daarna minimaal het build- en lintproces uit:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Bijdragen
+
+1. Maak een feature- of bugfixbranch.
+2. Houd wijzigingen klein en gericht.
+3. Controleer het resultaat lokaal met `npm run lint` en `npm run build`.
+4. Open een pull request met een korte beschrijving en screenshots bij UI-wijzigingen.
+
+## Licentie
+
+Dit project is privé eigendom van Carrein Services. Zonder toestemming van de eigenaar mag de broncode niet worden hergebruikt of gedistribueerd.

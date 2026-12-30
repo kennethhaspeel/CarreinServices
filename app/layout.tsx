@@ -38,10 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 // todo
 // overzicht inzendingen mobiel
-// vijf sterren google / Facebook
 // impregneren pagina
 // video embedden
-// zoekveld op faq
 // tellertje bezoekers
 
 
